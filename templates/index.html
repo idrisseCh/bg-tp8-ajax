@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Persons</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-inline" id="form_container">
+            <label for="form_nom">Nom:</label>
+            <input type="text" id="form_nom" class="form-field" placeholder="JOHN" value="JOHN">
+            
+            <label for="form_prenom">Prenom:</label>
+            <input type="text" id="form_prenom" class="form-field" placeholder="DOE" value="DOE">
+            
+            <label for="form_points">Points:</label>
+            <input type="number" id="form_points" class="form-field" placeholder="191" value="191" style="width: 100px;">
+            
+            <button class="btn btn-add" onclick="doNewData()">Ajouter</button>
+            <button class="btn btn-refresh" onclick="actualiser()">Actualiser</button>
+        </div>
+        
+        <div class="form-container" id="form_edit_container" style="display: none;">
+            <h2> Éditer une personne</h2>
+            <div class="form-group">
+                <label for="form_edit_id">ID :</label>
+                <input type="text" id="form_edit_id" class="form-field" readonly>
+            </div>
+            <div class="form-group">
+                <label for="form_edit_nom">Nom :</label>
+                <input type="text" id="form_edit_nom" class="form-field">
+            </div>
+            <div class="form-group">
+                <label for="form_edit_prenom">Prénom :</label>
+                <input type="text" id="form_edit_prenom" class="form-field">
+            </div>
+            <div class="form-group">
+                <label for="form_edit_points">Points :</label>
+                <input type="number" id="form_edit_points" class="form-field">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-save" onclick="doEditData()">Enregistrer</button>
+                <button class="btn btn-cancel" onclick="annulerEdit()">Annuler</button>
+            </div>
+        </div>
+        
+        <!-- Tableau des personnes -->
+        <div class="table-container">
+            <table id="persons-table">
+                <thead>
+                    <tr>
+                        <th class="col-id">N°</th>
+                        <th class="col-nom">Nom</th>
+                        <th class="col-prenom">Prénom</th>
+                        <th class="col-points">Points</th>
+                        <th class="col-select">Select</th>
+                        <th class="col-actions">Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Résumé et boutons d'action -->
+        <div class="summary">
+            <div class="summary-text">
+                <span id="summary-text">0 ligne(s) - Total point(s): 0</span>
+            </div>
+            <div class="summary-right">
+                <button class="btn btn-console" onclick="consoleTableau()">Console Tableau</button>
+                <button class="btn btn-delete" onclick="deleteRow()">Supprimer</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
